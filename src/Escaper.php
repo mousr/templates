@@ -14,7 +14,11 @@ final readonly class Escaper {
      * Escapes a value for output inside an HTML element's text content
      * For example, <p><?= $escaper->text($context->foo) ?></p>
      */
-    public function text(string $string): string {
+    public function text(?string $string): string {
+        if ($string === null) {
+            return '';
+        }
+
         return htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, $this->encoding);
     }
 
@@ -23,7 +27,11 @@ final readonly class Escaper {
      * :warning: Always use quoted attributes, never inject into unquoted attributes.
      * For example, <input value="<?= $escaper->attr($context->bar) ?>">
      */
-    public function attr(string $string): string {
+    public function attr(?string $string): string {
+        if ($string === null) {
+            return '';
+        }
+
         return htmlspecialchars($string, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, $this->encoding);
     }
 
@@ -34,7 +42,11 @@ final readonly class Escaper {
      *
      * @throws ValueError if the URL scheme is not allowed
      */
-    public function url(string $url): string {
+    public function url(?string $url): string {
+        if ($url === null) {
+            return '';
+        }
+
         $parsedUrl = parse_url($url);
         if ($parsedUrl === false) {
             throw new ValueError(sprintf('Malformed url "%s"', $url));
@@ -56,6 +68,10 @@ final readonly class Escaper {
      * @throws JsonException
      */
     public function js(mixed $js): string {
+        if ($js === null) {
+            return '';
+        }
+
         return json_encode($js, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
     }
 }
